@@ -1,0 +1,6 @@
+services:
+  web:
+    build: .
+    container_name: crm-lead-card
+    ports:
+      - "${PORT:-8080}:80"

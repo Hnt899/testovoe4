@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CRM · карточка лида</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 -->
+  <!-- Hallmark · macrostructure: clerk-desk · genre: modern-minimal · theme: amber-ledger -->
+  <div class="page">
+    <header class="top">
+      <p class="eyebrow">Внутренний контур · без бэкенда</p>
+      <h1>Карточка лида</h1>
+      <p class="sub">Имя и телефон обязательны. Остальное — чтобы МОП не гадал, откуда пришёл человек.</p>
+    </header>
+
+    <form id="lead-form" class="form" novalidate>
+      <div class="field">
+        <label for="name">Имя клиента</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="Анна Ковалёва" />
+      </div>
+
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <div class="phone-box">
+          <select id="country" name="country" aria-label="Страна" title="Страна">
+            <option value="RU" selected>🇷🇺 +7</option>
+            <option value="KZ">🇰🇿 +7</option>
+            <option value="BY">🇧🇾 +375</option>
+            <option value="UA">🇺🇦 +380</option>
+            <option value="US">🇺🇸 +1</option>
+            <option value="GB">🇬🇧 +44</option>
+            <option value="DE">🇩🇪 +49</option>
+            <option value="TR">🇹🇷 +90</option>
+            <option value="AE">🇦🇪 +971</option>
+            <option value="CN">🇨🇳 +86</option>
+          </select>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="900 000-00-00"
+            maxlength="22"
+          />
+        </div>
+        <p id="phone-hint" class="field-hint">Страна подставится сама, если вставить номер с кодом.</p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="source">Источник</label>
+          <select id="source" name="source">
+            <option value="Холодный">Холодный</option>
+            <option value="Тёплый">Тёплый</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="owner">Ответственный</label>
+          <select id="owner" name="owner">
+            <option value="Лидоруб">Лидоруб</option>
+            <option value="МОП">МОП</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="stage">Этап сделки</label>
+        <select id="stage" name="stage">
+          <option value="Новый лид">Новый лид</option>
+          <option value="Квалифицирован">Квалифицирован</option>
+          <option value="Назначена консультация">Назначена консультация</option>
+          <option value="Отказ">Отказ</option>
+        </select>
+      </div>
+
+      <label class="switch">
+        <input id="tz" name="tz" type="checkbox" />
+        <span>Запрошено ТЗ</span>
+      </label>
+
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Сохранить</button>
+        <button type="button" id="clear-all" class="btn ghost">Очистить список</button>
+      </div>
+    </form>
+
+    <section class="list-block" aria-labelledby="list-title">
+      <div class="list-head">
+        <h2 id="list-title">Сохранённые лиды</h2>
+        <p id="count" class="count">0</p>
+      </div>
+      <div id="leads" class="leads"></div>
+    </section>
+
+    <details class="notes">
+      <summary>Где что в коде · что писал AI · что правил сам</summary>
+      <ul>
+        <li><strong>Интерфейс:</strong> `index.html` + `styles.css`</li>
+        <li><strong>Логика кнопки / валидация:</strong> `app.js` → `onSubmit`</li>
+        <li><strong>Сохранение:</strong> `app.js` → `loadLeads` / `saveLeads` (localStorage, ключ `crm.leads.v1`)</li>
+        <li><strong>Доп. задание:</strong> смена этапа на карточке + демо `POST /api/leads` (fetch; бэкенда нет — смотри Network)</li>
+        <li><strong>Нейросеть:</strong> каркас формы, стили, localStorage-обвязка</li>
+        <li><strong>Сам:</strong> тексты по-человечески, обязательные поля, смена этапа, проверка после F5, docker/nginx</li>
+      </ul>
+    </details>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
